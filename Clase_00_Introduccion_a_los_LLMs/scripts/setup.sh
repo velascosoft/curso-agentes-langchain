@@ -26,6 +26,17 @@ echo ""
 echo "📦 Installing dependencies..."
 uv sync
 
+# Download NLP resources
+echo ""
+echo "📚 Downloading NLP resources..."
+
+echo "Downloading spaCy Spanish model..."
+uv run python -m spacy download es_core_news_sm
+
+echo "Downloading NLTK resources..."
+uv run python -c "import nltk; nltk.download('stopwords')"
+uv run python -c "import nltk; nltk.download('punkt_tab')"
+
 echo ""
 echo "✅ Setup complete!"
 echo ""
