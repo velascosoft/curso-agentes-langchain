@@ -3,6 +3,10 @@
 
 set -e
 
+# Evita que un VIRTUAL_ENV obsoleto o de otra ruta provoque warnings de uv
+# y garantiza que el setup use el entorno del proyecto (.venv).
+unset VIRTUAL_ENV
+
 echo "🚀 Setting up ..."
 echo ""
 

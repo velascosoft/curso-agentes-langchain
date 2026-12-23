@@ -1,5 +1,5 @@
 [project]
-name = "rioja-tour-agent"
+name = "clase_04_construir_flujos_de_trabajo_con_agentes"
 version = "0.0.1"
 description = "AI Agent API with FastAPI and LangChain for La Rioja Tours"
 #readme = "README.md"

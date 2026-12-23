@@ -193,6 +193,7 @@ dist/
 .egg-info/ 
 .eggs/ 
 *.egg-info
+.egg-info
 wheels/ 
 pip-wheel-metadata/ 
 share/python-wheels/
