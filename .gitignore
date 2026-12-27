@@ -171,7 +171,8 @@ key.properties
 PYTHON
 ============================================================
 
-pycache/ 
+pycache/
+__pycache__ 
 .py[cod] 
 $py.class 
 .pytestcache/ 
@@ -186,6 +187,7 @@ venv/
 env/ 
 ENV/ 
 virtualenv/ 
+!.python-version
 .python-version.local
 build/ 
 dist/ 
