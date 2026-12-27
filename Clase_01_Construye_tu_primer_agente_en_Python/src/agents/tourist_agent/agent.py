@@ -1,8 +1,7 @@
 from langchain_openrouter import ChatOpenRouter
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage, SystemMessage
+from langchain.messages import SystemMessage
 from config import settings
-from utils.spinners import start_spinner
 
 SYSTEM_PROMPT = """
     Sos un asistente experto en planificación de viajes personalizados. Tu objetivo es ayudar al usuario a diseñar itinerarios realistas, coherentes y adaptados a sus gustos, tiempos y presupuesto.

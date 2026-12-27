@@ -5,7 +5,7 @@ from typing import Literal
 class Config(BaseSettings):
     app_name: str = Field(default="LR Tourist Agent API")
     app_version: str = "1.0.0"
-    host: str = Field(default="0.0.0.0", alias="HOST")
+    host: str = Field(default="127.0.0.1", alias="HOST")
     port: int = Field(default=8000, alias="PORT")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = Field(default="INFO", alias="LOG_LEVEL")
     openrouter_api_key: str = Field(alias="OPENROUTER_API_KEY")

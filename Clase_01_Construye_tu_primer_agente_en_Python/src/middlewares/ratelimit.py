@@ -15,7 +15,7 @@ class RateLimiter():
     def __init__(self):
         self._limiter = Limiter(key_func=get_remote_address)
 
-    async def rate_limit_handler(request, exc: RateLimitExceeded):
+    async def rate_limit_handler(self, request, exc: RateLimitExceeded):
         wait = max(1, int(exc.limit.limit.reset_at - time.time()))
         
         return JSONResponse(
