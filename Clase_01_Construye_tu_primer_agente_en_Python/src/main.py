@@ -1,25 +1,31 @@
-def main():
-    print("🤖 Rioja Tour Agent")
-    print("Escribe 'exit' o 'quit' para salir.\n")
+import uvicorn
 
-    while True:
-        try:
-            user_input = input("Tú: ").strip()
+from fastapi import FastAPI
+from controllers.chat import chat_router
+from controllers.health import health_router
+from middlewares.ratelimit import rate_limiter
+from config import settings
 
-            if user_input.lower() in ("exit", "quit"):
-                print("Agente: ¡Hasta pronto!")
-                break
+app = FastAPI(
+    title=settings.app_name, 
+    version=settings.app_version,
+)
 
-            if not user_input:
-                continue
+rate_limiter.setup_app(app)
 
-            # Aquí procesarás el mensaje con tu agente
-            print(f"Agente: Has dicho: {user_input}")
+app.include_router(health_router, prefix="/health", tags=["Health"])
+app.include_router(chat_router, prefix="/chat", tags=["Chat", "AI", "Agent"])
 
-        except (KeyboardInterrupt, EOFError):
-            print("\nAgente: ¡Hasta pronto!")
-            break
+@app.get("")
+async def root():
+    return {
+        "message": "LR Tourist Agent API is running"
+    }
 
 
 if __name__ == "__main__":
-    main()
+    uvicorn.run(
+        app=app, 
+        host=settings.host,
+        port=settings.port
+    )
